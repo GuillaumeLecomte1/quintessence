@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Helmet } from "react-helmet-async";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { TarifsSection, type TarifService } from "../components/ui/tarifs-section";
 import { LightboxImage } from "../components/ui/lightbox-image";
+import { buildRouteHead } from "../seo/head";
 
 const reflexologyServices: TarifService[] = [
   {
@@ -35,16 +35,6 @@ const reflexologyServices: TarifService[] = [
 export function ReflexologyPage() {
   return (
     <>
-      <Helmet>
-        <title>Réflexologie Plantaire, Palmaire et Crânio-faciale | Quintessence</title>
-        <meta name="description" content="Découvrez la réflexologie spécialisée à Roppe : plantaire, palmaire et crânio-faciale. Une approche millénaire pour harmoniser le corps et l'esprit, réduire le stress et améliorer la circulation." />
-        <meta name="keywords" content="réflexologie plantaire, réflexologie palmaire, réflexologie faciale, réflexologue Roppe, massage pieds, digitopression, Belfort" />
-        <link rel="canonical" href="https://quintessence.fr/reflexology" />
-        <meta property="og:title" content="Réflexologie - Quintessence | L'Art de l'Équilibre" />
-        <meta property="og:description" content="Réflexologie plantaire, palmaire et crânio-faciale à Roppe. Une méthode naturelle pour harmoniser votre corps et libérer vos tensions." />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[819px] flex items-center pt-32 md:pt-40 pb-32 md:pb-40 overflow-hidden px-4 md:px-8">
@@ -67,7 +57,7 @@ export function ReflexologyPage() {
           <div className="md:col-span-5 relative">
             <div className="aspect-[4/5] rounded-[2rem] md:rounded-[1.5rem_1.5rem_0_10rem] overflow-hidden shadow-2xl bg-surface-container-high">
               <LightboxImage
-                src="https://www.koreva-formation.com/img/min/images/fiches_metier/bien_etre/reflexologie_400x350.jpg"
+                src="/image/reflexologie-soin.png"
                 alt="Pierres de basalte zen sur surface blanche"
                 className="w-full h-full object-cover aspect-[4/5] rounded-[2rem] md:rounded-[1.5rem_1.5rem_0_10rem]"
               />
@@ -164,7 +154,7 @@ export function ReflexologyPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">01</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Réduction Profonde du Stress</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Réduction Profonde du Stress</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     En sollicitant le système parasympathique, la réflexologie induit un état de relaxation profonde, abaissant le niveau de cortisol.
                   </p>
@@ -173,7 +163,7 @@ export function ReflexologyPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">02</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Amélioration de la Circulation</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Amélioration de la Circulation</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Les pressions stimulent le flux sanguin et lymphatique, favorisant l'apport en nutriments et l'évacuation des toxines.
                   </p>
@@ -182,7 +172,7 @@ export function ReflexologyPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">03</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Équilibre des Fonctions Vitales</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Équilibre des Fonctions Vitales</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Un soutien efficace pour la digestion, le sommeil et le système immunitaire en régulant l'homéostasie générale.
                   </p>
@@ -202,22 +192,22 @@ export function ReflexologyPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-[32px]">
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">1.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Entretien</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Entretien</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Un moment d'échange pour comprendre vos besoins, votre état de santé et vos attentes.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">2.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Installation</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Installation</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Confortablement installé sur une table de massage, dans une atmosphère calme et apaisante.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">3.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Soin</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Soin</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Application de pressions spécifiques, adaptées à votre sensibilité et vos zones de tension.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">4.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Retour</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Retour</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Un temps de repos post-séance pour intégrer les bienfaits et partager vos ressentis.</p>
             </div>
           </div>
@@ -234,3 +224,8 @@ export function ReflexologyPage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/reflexology")({
+  component: ReflexologyPage,
+  head: () => buildRouteHead("reflexology"),
+});

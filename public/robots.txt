@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quintessence.fr/sitemap.xml
+Sitemap: https://quintessence-naturopathie.fr/sitemap.xml

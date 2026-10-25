@@ -1,15 +1,9 @@
-import { Helmet } from "react-helmet-async";
+import { createFileRoute } from "@tanstack/react-router";
+import { buildRouteHead } from "../seo/head";
 
 export function LegalPage() {
   return (
     <>
-      <Helmet>
-        <title>Mentions Légales | Quintessence</title>
-        <meta name="description" content="Mentions légales de Quintessence - Informations sur l'éditeur du site et l'hébergeur conformement à la loi LCEN." />
-        <link rel="canonical" href="https://quintessence.fr/legal" />
-        <meta property="og:title" content="Mentions Légales | Quintessence" />
-        <meta property="og:locale" content="fr_FR" />
-      </Helmet>
 
       {/* Hero Banner */}
       <div className="relative min-h-[40vh] flex items-end justify-start px-6 md:px-12 pb-10 pt-24 overflow-hidden">
@@ -53,9 +47,12 @@ export function LegalPage() {
           <h2 className="font-display-md text-2xl text-primary">3. Hébergement</h2>
           <div className="bg-surface-container-low p-6 rounded-xl space-y-2">
             <p className="font-body-lg text-on-surface">Le site est hébergé par :</p>
-            <p className="font-body-lg text-on-surface"><strong>Vercel Inc.</strong></p>
-            <p className="font-body-lg text-on-surface">440 N Barringer Ave</p>
-            <p className="font-body-lg text-on-surface">San Francisco, CA 94102, États-Unis</p>
+            <p className="font-body-lg text-on-surface"><strong>OVH SAS</strong></p>
+            <p className="font-body-lg text-on-surface">2 rue Kellermann</p>
+            <p className="font-body-lg text-on-surface">BP 80157</p>
+            <p className="font-body-lg text-on-surface">59053 Roubaix Cedex 1, France</p>
+            <p className="font-body-lg text-on-surface">Téléphone : 08 203 203 63</p>
+            <p className="font-body-lg text-on-surface">Site : <a href="https://www.ovh.com" className="text-primary hover:underline">www.ovh.com</a></p>
           </div>
         </section>
 
@@ -69,7 +66,7 @@ export function LegalPage() {
 
         {/* Crédits photos */}
         <section className="space-y-4">
-          <h2 className="font-display-md text-2xl text-primary">5. Crédits photographs</h2>
+          <h2 className="font-display-md text-2xl text-primary">5. Crédits photos</h2>
           <p className="font-body-lg text-on-surface-variant leading-relaxed">
             Les photographies utilisées sur ce site sont soit la propriété de Quintessence, soit utilisées avec l'accord de leurs auteurs respectifs.
           </p>
@@ -104,7 +101,23 @@ export function LegalPage() {
           </div>
         </section>
 
+        {/* Cookies et traceurs */}
+        <section className="space-y-4">
+          <h2 className="font-display-md text-2xl text-primary">9. Cookies et traceurs</h2>
+          <p className="font-body-lg text-on-surface-variant leading-relaxed">
+            Ce site n'utilise aucun cookie de tracking, publicitaire ou de statistiques. Seul un cookie technique strictement nécessaire au fonctionnement du site peut être déposé lors de votre visite.
+          </p>
+          <p className="font-body-lg text-on-surface-variant leading-relaxed">
+            Vous pouvez configurer votre navigateur pour refuser l'ensemble des cookies. Certaines fonctionnalités du site pourraient alors ne plus fonctionner correctement.
+          </p>
+        </section>
+
       </div>
     </>
   );
 }
+
+export const Route = createFileRoute("/legal")({
+  component: LegalPage,
+  head: () => buildRouteHead("legal"),
+});

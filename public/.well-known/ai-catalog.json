@@ -1,0 +1,41 @@
+{
+  "version": "0.1",
+  "name": "Quintessence",
+  "description": "Site de Quintessence, cabinet de naturopathie et de réflexologie de Delphine à Roppe (90380), proximity de Belfort, en Bourgogne-Franche-Comté.",
+  "site": "https://quintessence-naturopathie.fr",
+  "language": "fr-FR",
+  "skills": [
+    {
+      "identifier": "urn:air:quintessence-naturopathie.fr:website:quintessence",
+      "displayName": "Quintessence — Naturopathie et réflexologie à Roppe",
+      "type": "application/agent-skills+md",
+      "url": "https://quintessence-naturopathie.fr/llms.txt",
+      "description": "Documentation écrite de Quintessence : accompagnement en naturopathie, réflexologie plantaire, palmaire et crânio-faciale, reiki, fleurs de Bach et massage des 5 continents, avec les tarifs des séances, la FAQ et les coordonnées de contact.",
+      "inLanguage": "fr-FR",
+      "keywords": [
+        "naturopathie",
+        "réflexologie plantaire",
+        "réflexologie palmaire",
+        "réflexologie crânio-faciale",
+        "reiki",
+        "fleurs de Bach",
+        "massage des 5 continents",
+        "Roppe",
+        "Belfort",
+        "bien-être",
+        "holistique"
+      ],
+      "publisher": {
+        "name": "Quintessence",
+        "url": "https://quintessence-naturopathie.fr"
+      },
+      "representativeQueries": [
+        "Quels sont les tarifs d'une séance de réflexologie à Roppe ?",
+        "Que propose une séance de naturopathie avec Delphine à Roppe ?",
+        "Comment se déroule une séance de réflexologie plantaire ?",
+        "La naturopathie peut-elle remplacer une consultation médicale ?",
+        "Comment prendre rendez-vous pour un soin de reiki ou de fleurs de Bach ?"
+      ]
+    }
+  ]
+}

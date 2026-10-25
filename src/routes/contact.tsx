@@ -1,54 +1,21 @@
-import { Helmet } from "react-helmet-async";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import L from "leaflet";
+import { lazy, Suspense } from "react";
+import { ClientOnly, createFileRoute } from "@tanstack/react-router";
+import routes from "../seo/routes.json";
+import { buildRouteHead } from "../seo/head";
 
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-});
 
-const ROPPE_COORDS: [number, number] = [47.6671103, 6.9107396];
+const ContactMap = lazy(() => import("../components/contact-map"));
 
 export function ContactPage() {
   return (
     <>
-      <Helmet>
-        <title>
-          Contact - Quintessence | Réservez votre séance de bien-être
-        </title>
-        <meta
-          name="description"
-          content="Contactez Delphine pour réserver votre séance de naturopathie, réflexologie, Reiki ou fleurs de Bach à Roppe, près de Belfort. Massage, relaxation et accompagnement holistique."
-        />
-        <meta
-          name="keywords"
-          content="contact naturopathie, réflexologue Roppe, prendre rendez-vous bien-être, massage relaxation, Belfort, Bourgogne-Franche-Comté"
-        />
-        <link rel="canonical" href="https://quintessence.fr/contact" />
-        <meta
-          property="og:title"
-          content="Contact - Quintessence | Réservez votre séance"
-        />
-        <meta
-          property="og:description"
-          content="Réservez votre séance de naturopathie, réflexologie ou Reiki avec Delphine à Roppe. Accompagnement personnalisé pour votre bien-être."
-        />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Banner */}
       <section className="relative min-h-screen flex items-center pt-24 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             className="w-full h-full object-cover"
-            alt="A serene spa environment with soft sunlight streaming through linen curtains"
+            alt="Intérieur du sanctuaire de soin, lumière douce traversant des rideaux de lin"
             src="image/contactforet.jpg"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
@@ -162,73 +129,48 @@ export function ContactPage() {
           <span className="h-px bg-outline-variant/30 flex-grow" />
         </div>
         <div className="space-y-[16px]">
-          <details className="group bg-surface-container-lowest rounded-xl shadow-[0_10px_30px_rgba(0,70,74,0.03)] overflow-hidden">
-            <summary className="flex items-center justify-between p-6 cursor-pointer list-none font-headline-md text-headline-md text-on-surface group-open:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
-              Que dois-je apporter à ma première séance ?
-              <span className="material-symbols-outlined text-secondary transition-transform group-hover:rotate-45">
-                add
-              </span>
-            </summary>
-            <div className="p-6 pt-0 font-body-lg text-on-surface-variant leading-relaxed">
-              Apportez simplement des vêtements confortables. Si vous avez des
-              résultats médicaux récents ou une liste de médicaments, ils
-              peuvent être utiles pour notre premier entretien. Nous fournissons
-              tout le nécessaire, y compris de l'eau et des tisanes.
-            </div>
-          </details>
-          <details className="group bg-surface-container-lowest rounded-xl shadow-[0_10px_30px_rgba(0,70,74,0.03)] overflow-hidden">
-            <summary className="flex items-center justify-between p-6 cursor-pointer list-none font-headline-md text-headline-md text-on-surface group-open:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
-              Les séances sont-elles remboursées ?
-              <span className="material-symbols-outlined text-secondary transition-transform group-hover:rotate-45">
-                add
-              </span>
-            </summary>
-            <div className="p-6 pt-0 font-body-lg text-on-surface-variant leading-relaxed">
-              La naturopathie n'est pas prise en charge par la sécurité sociale,
-              mais de plus en plus de mutuelles remboursent tout ou partie des
-              consultations. Je vous remettrai une facture détaillée à envoyer à
-              votre organisme.
-            </div>
-          </details>
-          <details className="group bg-surface-container-lowest rounded-xl shadow-[0_10px_30px_rgba(0,70,74,0.03)] overflow-hidden">
-            <summary className="flex items-center justify-between p-6 cursor-pointer list-none font-headline-md text-headline-md text-on-surface group-open:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
-              Accessibilité & Parking
-              <span className="material-symbols-outlined text-secondary transition-transform group-hover:rotate-45">
-                add
-              </span>
-            </summary>
-            <div className="p-6 pt-0 font-body-lg text-on-surface-variant leading-relaxed">
-              Notre sanctuaire est entièrement accessible de plain-pied. Un
-              parking gratuit est disponible juste devant le cabinet.
-              L'environnement est conçu pour être calme et paisible.
-            </div>
-          </details>
+          {routes.contact.faq.map((item) => (
+            <details
+              key={item.question}
+              className="group bg-surface-container-lowest rounded-xl shadow-[0_10px_30px_rgba(0,70,74,0.03)] overflow-hidden"
+            >
+              <summary className="flex items-center justify-between p-6 cursor-pointer list-none font-headline-md text-headline-md text-on-surface group-open:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
+                <h3 className="font-headline-md text-headline-md">
+                  {item.question}
+                </h3>
+                <span className="material-symbols-outlined text-secondary transition-transform group-hover:rotate-45">
+                  add
+                </span>
+              </summary>
+              <div className="p-6 pt-0 font-body-lg text-on-surface-variant leading-relaxed">
+                {item.answer}
+              </div>
+            </details>
+          ))}
         </div>
       </div>
 
       {/* Map */}
       <div className="my-8 md:my-12 rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(0,70,74,0.08)] hover:shadow-[0_25px_50px_rgba(0,70,74,0.12)] transition-shadow duration-500 max-w-7xl mx-auto">
-        <MapContainer
-          center={ROPPE_COORDS}
-          zoom={15}
-          className="w-full h-[350px] md:h-[450px]"
-          scrollWheelZoom={false}
-          zoomControl={true}
-          attributionControl={true}
+        <ClientOnly
+          fallback={
+            <div className="w-full h-[350px] md:h-[450px] bg-surface-container" />
+          }
         >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          <Marker position={ROPPE_COORDS}>
-            <Popup>
-              <strong>Quintessence</strong>
-              <br />
-              90380 Roppe, France
-            </Popup>
-          </Marker>
-        </MapContainer>
+          <Suspense
+            fallback={
+              <div className="w-full h-[350px] md:h-[450px] bg-surface-container" />
+            }
+          >
+            <ContactMap />
+          </Suspense>
+        </ClientOnly>
       </div>
     </>
   );
 }
+
+export const Route = createFileRoute("/contact")({
+  component: ContactPage,
+  head: () => buildRouteHead("contact"),
+});

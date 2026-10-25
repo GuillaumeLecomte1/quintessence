@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { LightboxImage } from "../components/ui/lightbox-image";
-import { Helmet } from "react-helmet-async";
+import { buildRouteHead } from "../seo/head";
 
 const timelineSteps = [
   {
@@ -65,30 +65,6 @@ const approaches = [
 export function AboutStoryPage() {
   return (
     <>
-      <Helmet>
-        <title>
-          Mon Histoire | Quintessence — Le Parcours de Delphine
-        </title>
-        <meta
-          name="description"
-          content="Découvrez le parcours de Delphine, praticienne en naturopathie à Roppe : de la biologie cellulaire à la reconversion par la maladie, jusqu'à la formation Plantasanté."
-        />
-        <meta
-          name="keywords"
-          content="naturopathie Roppe, naturopathe Belfort, parcours naturopathe, Delphine Quintessence, formation Plantasanté, éducatrice de santé, histoire, reconversion, bien-être"
-        />
-        <link rel="canonical" href="https://quintessence.fr/about-story" />
-        <meta
-          property="og:title"
-          content="Mon Histoire - Quintessence | Le Parcours de Delphine"
-        />
-        <meta
-          property="og:description"
-          content="De la biologie cellulaire à la naturopathie : le parcours atypique de Delphine, praticienne à Roppe."
-        />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[819px] flex items-center pt-32 md:pt-40 pb-32 md:pb-40 overflow-hidden px-4 md:px-8">
@@ -370,3 +346,8 @@ export function AboutStoryPage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/about-story")({
+  component: AboutStoryPage,
+  head: () => buildRouteHead("about-story"),
+});

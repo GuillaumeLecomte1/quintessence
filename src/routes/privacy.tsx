@@ -1,25 +1,9 @@
-import { Helmet } from "react-helmet-async";
+import { createFileRoute } from "@tanstack/react-router";
+import { buildRouteHead } from "../seo/head";
 
 export function PrivacyPage() {
   return (
     <>
-      <Helmet>
-        <title>Politique de Confidentialité | Quintessence</title>
-        <meta
-          name="description"
-          content="Politique de confidentialité de Quintessence. Découvrez comment nous protégeons vos données personnelles conformément au RGPD."
-        />
-        <link rel="canonical" href="https://quintessence.fr/privacy" />
-        <meta
-          property="og:title"
-          content="Politique de Confidentialité | Quintessence"
-        />
-        <meta
-          property="og:description"
-          content="Politique de confidentialité de Quintessence - Protection de vos données personnelles."
-        />
-        <meta property="og:locale" content="fr_FR" />
-      </Helmet>
 
       {/* Hero Banner */}
       <div className="relative min-h-[40vh] flex items-end justify-start px-6 md:px-12 pb-10 pt-24 overflow-hidden">
@@ -279,3 +263,8 @@ export function PrivacyPage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/privacy")({
+  component: PrivacyPage,
+  head: () => buildRouteHead("privacy"),
+});

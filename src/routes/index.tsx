@@ -1,38 +1,12 @@
-import { Helmet } from "react-helmet-async";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { LightboxImage } from "../components/ui/lightbox-image";
+import routes from "../seo/routes.json";
+import { buildRouteHead } from "../seo/head";
 
 export function HomePage() {
   return (
     <>
-      <Helmet>
-        <title>
-          Quintessence - Naturopathie, Réflexologie et Bien-être | Roppe
-        </title>
-        <meta
-          name="description"
-          content="Votre sanctuaire de bien-être holistique à Roppe. Delphine vous accompagne en naturopathie, réflexologie plantaire, palmaire et crânio-faciale, Reiki et fleurs de Bach. Prenez soin de vous."
-        />
-        <meta
-          name="keywords"
-          content="naturopathie, réflexologie, Reiki, fleurs de Bach, bien-être holistique, santé naturelle, Roppe, Belfort, Bourgogne-Franche-Comté"
-        />
-        <link rel="canonical" href="https://quintessence.fr/" />
-        <meta
-          property="og:title"
-          content="Quintessence - Votre sanctuaire de bien-être holistique"
-        />
-        <meta
-          property="og:description"
-          content="Delphine vous accompagne dans une approche holistique unique : naturopathie, réflexologie, Reiki et fleurs de Bach à Roppe."
-        />
-        <meta
-          property="og:image"
-          content="https://lh3.googleusercontent.com/aida-public/AB6AXuB2k5Gz3iW-gvyHBtbVaXxeVORWQr8jvrMKddIJOZ3QiFWEirIxQGT8W0e335Z_ecph9W9keSyYokL2L34itHXtQCZbpCmR8zKDUnyyxAauZzZfTC6Ce8SLokFtwxAnpDmhj-SdETnLSIt58P0hRpQjDLmX7B6F62Qta7kSPi7wijP-bm0jrARXEhi4uvFFf2ViTzXLDXnZ3b4vvUgUjGzNvaa4dNHuW6k1M6C3uhNyyFpVlgLNjss_lrqJ9dZbOhISBa6DaQZ5o6WK"
-        />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <HeroSection />
@@ -67,8 +41,8 @@ function HeroSection() {
       <div className="absolute inset-0 z-0">
         <img
           className="w-full h-full object-cover"
-          alt="A serene spa environment with soft sunlight streaming through linen curtains"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2k5Gz3iW-gvyHBtbVaXxeVORWQr8jvrMKddIJOZ3QiFWEirIxQGT8W0e335Z_ecph9W9keSyYokL2L34itHXtQCZbpCmR8zKDUnyyxAauZzZfTC6Ce8SLokFtwxAnpDmhj-SdETnLSIt58P0hRpQjDLmX7B6F62Qta7kSPi7wijP-bm0jrARXEhi4uvFFf2ViTzXLDXnZ3b4vvUgUjGzNvaa4dNHuW6k1M6C3uhNyyFpVlgLNjss_lrqJ9dZbOhISBa6DaQZ5o6WK"
+          alt="Intérieur du sanctuaire Quintessence, lumière douce traversant des rideaux de lin"
+          src="/image/accueil-hero.png"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/60 to-transparent" />
       </div>
@@ -112,7 +86,7 @@ function NarrativeSection() {
           <div className="aspect-[4/5] bg-surface-container overflow-hidden rounded-2xl max-w-md mx-auto lg:max-w-none">
             <LightboxImage
               src="/image/Portrait.jpg"
-              alt="A professional and warm portrait of Delphine"
+              alt="Portrait de Delphine, praticienne en naturopathie à Roppe"
               className="w-full h-full object-cover grayscale-[20%] aspect-[4/5] rounded-2xl"
             />
           </div>
@@ -290,9 +264,9 @@ function ReflexologySection() {
                 <span className="material-symbols-outlined">footprint</span>
               </div>
               <div>
-                <h4 className="font-headline-md text-primary mb-1">
+                <h3 className="font-headline-md text-primary mb-1">
                   Plantaire
-                </h4>
+                </h3>
                 <p className="font-body-md text-on-surface-variant">
                   Ancrage profond et libération des tensions accumulées dans
                   tout le corps via les pieds.
@@ -304,7 +278,7 @@ function ReflexologySection() {
                 <span className="material-symbols-outlined">back_hand</span>
               </div>
               <div>
-                <h4 className="font-headline-md text-primary mb-1">Palmaire</h4>
+                <h3 className="font-headline-md text-primary mb-1">Palmaire</h3>
                 <p className="font-body-md text-on-surface-variant">
                   Détente immédiate et soulagement du stress mental, idéal pour
                   les mains sollicitées.
@@ -316,9 +290,9 @@ function ReflexologySection() {
                 <span className="material-symbols-outlined">face</span>
               </div>
               <div>
-                <h4 className="font-headline-md text-primary mb-1">
+                <h3 className="font-headline-md text-primary mb-1">
                   Cranio-faciale
-                </h4>
+                </h3>
                 <p className="font-body-md text-on-surface-variant">
                   Effet revitalisant instantané et harmonisation émotionnelle
                   par le visage.
@@ -330,8 +304,8 @@ function ReflexologySection() {
         <div className="relative mt-8 lg:mt-0">
           <div className="aspect-square bg-surface-container rounded-full overflow-hidden border-[8px] md:border-[12px] lg:border-[16px] border-white shadow-2xl max-w-sm mx-auto lg:max-w-none">
             <LightboxImage
-              src="https://sekoya-spa.fr/wp-content/uploads/2023/05/Soin-precieux-des-pieds-2.png"
-              alt="Hands performing reflexology treatment"
+              src="/image/reflexologie-pieds.png"
+              alt="Mains réalisant un soin de réflexologie plantaire"
               className="w-full h-full object-cover aspect-square rounded-full"
             />
           </div>
@@ -371,7 +345,7 @@ function FiveContinentsMassageSection() {
                 <span className="material-symbols-outlined">spa</span>
               </div>
               <div>
-                <h4 className="font-headline-md text-primary mb-1">Lomi-Lomi</h4>
+                <h3 className="font-headline-md text-primary mb-1">Lomi-Lomi</h3>
                 <p className="font-body-md text-on-surface-variant">
                   Un massage hawaïen fluide et enveloppant, à l'image des vagues
                   de l'océan Pacifique.
@@ -383,7 +357,7 @@ function FiveContinentsMassageSection() {
                 <span className="material-symbols-outlined">air</span>
               </div>
               <div>
-                <h4 className="font-headline-md text-primary mb-1">Ayurvédique</h4>
+                <h3 className="font-headline-md text-primary mb-1">Ayurvédique</h3>
                 <p className="font-body-md text-on-surface-variant">
                   Un protocole indien traditionnel qui réveille l'énergie vitale
                   par de longs mouvements amples.
@@ -397,9 +371,9 @@ function FiveContinentsMassageSection() {
                 </span>
               </div>
               <div>
-                <h4 className="font-headline-md text-primary mb-1">
+                <h3 className="font-headline-md text-primary mb-1">
                   Californien
-                </h4>
+                </h3>
                 <p className="font-body-md text-on-surface-variant">
                   Une approche états-unienne, douce et globale, pour relâcher les
                   tensions en profondeur.
@@ -511,9 +485,9 @@ function ConsultationSection() {
                   01
                 </div>
                 <div>
-                  <h4 className="font-headline-md text-on-primary">
+                  <h3 className="font-headline-md text-on-primary">
                     Première Visite (1h30)
-                  </h4>
+                  </h3>
                   <p className="font-body-md text-on-primary italic mt-2">
                     Une anamnèse complète pour comprendre votre histoire, vos
                     habitudes et votre vitalité. On repart avec un plan d'action
@@ -526,9 +500,9 @@ function ConsultationSection() {
                   02
                 </div>
                 <div>
-                  <h4 className="font-headline-md text-on-primary">
+                  <h3 className="font-headline-md text-on-primary">
                     Suivis (45min - 1h)
-                  </h4>
+                  </h3>
                   <p className="font-body-md text-on-primary italic mt-2">
                     Ajustement du protocole, observation des progrès et
                     approfondissement selon vos besoins du moment.
@@ -589,22 +563,13 @@ function FaqSection() {
           </p>
         </div>
         <div className="md:col-span-8 space-y-4 md:space-y-[16px]">
-          <FaqItem
-            question="La naturopathie remplace-t-elle le médecin ?"
-            answer="Non, absolument pas. La naturopathie est une pratique complémentaire. Elle ne se substitue jamais à un avis médical, un diagnostic ou un traitement en cours."
-          />
-          <FaqItem
-            question="Comment se déroule une séance de réflexologie ?"
-            answer="Vous restez habillé, confortablement installé sur une table de massage. Seules les zones travaillées (pieds, mains ou visage) sont découvertes. La séance dure environ 1 heure dans une ambiance calme et tamisée."
-          />
-          <FaqItem
-            question="Les mutuelles remboursent-elles les séances ?"
-            answer="De plus en plus de mutuelles prennent en charge tout ou partie des consultations en naturopathie et réflexologie. Je vous remettrai une facture détaillée à envoyer à votre organisme."
-          />
-          <FaqItem
-            question="Y a-t-il des contre-indications pour le Reiki ?"
-            answer="Le Reiki est une méthode douce et universelle. Cependant, par principe de précaution, nous discutons de votre état de santé global avant la séance. Il n'y a pas de manipulation physique."
-          />
+          {routes.home.faq.map((item) => (
+            <FaqItem
+              key={item.question}
+              question={item.question}
+              answer={item.answer}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -613,16 +578,19 @@ function FaqSection() {
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <div className="border-b border-outline-variant/30 pb-[16px] group">
-      <div className="flex justify-between items-center cursor-pointer py-4">
-        <h4 className="font-headline-md text-primary">{question}</h4>
-        <span className="material-symbols-outlined text-secondary transition-transform group-hover:rotate-45">
+    <details className="border-b border-outline-variant/30 pb-[16px] group">
+      <summary className="flex justify-between items-center cursor-pointer py-4 list-none">
+        <h3 className="font-headline-md text-primary">{question}</h3>
+        <span className="material-symbols-outlined text-secondary transition-transform group-open:rotate-45">
           add
         </span>
-      </div>
-      <p className="font-body-md text-on-surface-variant hidden group-hover:block pb-4 transition-all">
-        {answer}
-      </p>
-    </div>
+      </summary>
+      <p className="font-body-md text-on-surface-variant pb-4">{answer}</p>
+    </details>
   );
 }
+
+export const Route = createFileRoute("/")({
+  component: HomePage,
+  head: () => buildRouteHead("home"),
+});

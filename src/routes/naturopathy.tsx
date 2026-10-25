@@ -1,20 +1,10 @@
-import { Link } from "@tanstack/react-router";
-import { Helmet } from "react-helmet-async";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { LightboxImage } from "../components/ui/lightbox-image";
+import { buildRouteHead } from "../seo/head";
 
 export function NaturopathyPage() {
   return (
     <>
-      <Helmet>
-        <title>Naturopathie | Quintessence</title>
-        <meta name="description" content="Découvrez la naturopathie à Roppe : une approche naturelle pour optimiser votre santé par l'alimentation, l'hydratation, la respiration et les plantes." />
-        <meta name="keywords" content="naturopathie, naturopathie Roppe, santé naturelle, micronutrition, higiene de vie, Belfort, bien-être" />
-        <link rel="canonical" href="https://quintessence.fr/naturopathy" />
-        <meta property="og:title" content="Naturopathie - Quintessence | L'Art de l'Équilibre" />
-        <meta property="og:description" content="Naturopathie à Roppe. Une approche naturelle pour retrouver votre santé et votre vitalités par les lois de la vie." />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[819px] flex items-center pt-32 md:pt-40 pb-32 md:pb-40 overflow-hidden px-4 md:px-8">
@@ -134,7 +124,7 @@ export function NaturopathyPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">01</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Optimisation de la Vitalité</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Optimisation de la Vitalité</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     En soutenant les fonctions naturelles de votre corps, la naturopathie permet de retrouver une énergie durable et un bien-être au quotidien.
                   </p>
@@ -143,7 +133,7 @@ export function NaturopathyPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">02</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Renforcement de l'Immunité</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Renforcement de l'Immunité</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     En rééquilibrant votre terrain et en comblant les carences nutritionnelles, votre système immunitaire devient plus resilient face aux agressions.
                   </p>
@@ -152,7 +142,7 @@ export function NaturopathyPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">03</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Approche Personnalisée</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Approche Personnalisée</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Chaque accompagnement naturopathique est unique, basé sur votre constitution, vos antécédents et vos objectifs de santé personnels.
                   </p>
@@ -172,22 +162,22 @@ export function NaturopathyPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-[32px]">
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">1.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Bilan de Santé</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Bilan de Santé</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Analyse approfondie de votre terrain, vos antécédents et votre mode de vie actuel.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">2.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Évaluation</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Évaluation</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Identification des causes profondes de vos déséquilibres et de vos besoins spécifiques.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">3.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Programme</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Programme</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base"> élaboration d'un programme naturopathique personnalisé avec recommandations concrètes.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">4.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Suivi</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Suivi</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Accompagnement dans la durée pour adapter le programme et célébrer vos progrès.</p>
             </div>
           </div>
@@ -412,3 +402,8 @@ export function NaturopathyPage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/naturopathy")({
+  component: NaturopathyPage,
+  head: () => buildRouteHead("naturopathy"),
+});

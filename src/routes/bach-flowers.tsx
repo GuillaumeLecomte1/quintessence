@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Helmet } from "react-helmet-async";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { TarifsSection, type TarifService } from "../components/ui/tarifs-section";
 import { LightboxImage } from "../components/ui/lightbox-image";
+import { buildRouteHead } from "../seo/head";
 
 const bachFlowersServices: TarifService[] = [
   {
@@ -35,16 +35,6 @@ const bachFlowersServices: TarifService[] = [
 export function BachFlowersPage() {
   return (
     <>
-      <Helmet>
-        <title>Fleurs de Bach | Quintessence</title>
-        <meta name="description" content="Découvrez les fleurs de Bach à Roppe : une approche douce pour harmoniser vos émotions et retrouver l'équilibre intérieur naturellement." />
-        <meta name="keywords" content="fleurs de Bach, Bach flowers, élixirs floraux, harmonie émotionnelle, Roppe, Belfort, bien-être" />
-        <link rel="canonical" href="https://quintessence.fr/bach-flowers" />
-        <meta property="og:title" content="Fleurs de Bach - Quintessence | L'Art de l'Équilibre" />
-        <meta property="og:description" content="Fleurs de Bach à Roppe. Une méthode douce pour harmoniser vos émotions et retrouver votre équilibre intérieur." />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[819px] flex items-center pt-32 md:pt-40 pb-32 md:pb-40 overflow-hidden px-4 md:px-8">
@@ -161,7 +151,7 @@ export function BachFlowersPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">01</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Harmonisation des Émotions</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Harmonisation des Émotions</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Chaque élixir cible un état émotionnel précis, permettant de retrouver un équilibre intérieur et de gérer plus sereinement les défis quotidiens.
                   </p>
@@ -170,7 +160,7 @@ export function BachFlowersPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">02</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Approche Douce et Naturelle</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Approche Douce et Naturelle</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Préparés à partir de fleurs sauvages, les élixirs sont parfaitement naturels, sans effets secondaires et adaptés à tous, enfants comme adultes.
                   </p>
@@ -179,7 +169,7 @@ export function BachFlowersPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">03</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Accompagnement Global</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Accompagnement Global</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Les fleurs de Bach fonctionnent en harmonie avec tout autre traitement, offrant un soutien complémentaire précieux pour le bien-être global.
                   </p>
@@ -199,18 +189,18 @@ export function BachFlowersPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-[32px]">
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">1.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Échange</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Échange</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Nous explorons ensemble vos émotions et votre état actuel pour identifier les fleurs adaptées.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">2.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">La Sélection</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">La Sélection</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Choix personnalisé des élixirs floraux les plus appropriés à votre situation du moment.</p>
             </div>
 
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">3.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Suivi</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Suivi</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Un accompagnement pour ajuster la sélection si besoin et suivre l'évolution de votre bien-être.</p>
             </div>
           </div>
@@ -228,3 +218,8 @@ export function BachFlowersPage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/bach-flowers")({
+  component: BachFlowersPage,
+  head: () => buildRouteHead("bach-flowers"),
+});

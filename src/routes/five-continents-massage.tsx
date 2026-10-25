@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Helmet } from "react-helmet-async";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { TarifsSection, type TarifService } from "../components/ui/tarifs-section";
 import { LightboxImage } from "../components/ui/lightbox-image";
+import { buildRouteHead } from "../seo/head";
 
 const massageServices: TarifService[] = [
   {
@@ -35,16 +35,6 @@ const massageServices: TarifService[] = [
 export function FiveContinentsMassagePage() {
   return (
     <>
-      <Helmet>
-        <title>Massage des 5 Continents | Quintessence</title>
-        <meta name="description" content="Découvrez le Massage des 5 Continents à Roppe : un voyage sensoriel unique combinant techniques ancestrales du monde entier pour une harmonisation globale corps-esprit." />
-        <meta name="keywords" content="massage des 5 continents, massage holistique, massage monde, bien-être, Roppe, Belfort, relaxation" />
-        <link rel="canonical" href="https://quintessence.fr/five-continents-massage" />
-        <meta property="og:title" content="Massage des 5 Continents - Quintessence | L'Art de l'Équilibre" />
-        <meta property="og:description" content="Massage des 5 Continents à Roppe. Une expérience unique combinant les meilleures techniques de massage du monde entier." />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[819px] flex items-center pt-32 md:pt-40 pb-32 md:pb-40 overflow-hidden px-4 md:px-8">
@@ -176,7 +166,7 @@ export function FiveContinentsMassagePage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20 leading-none">01</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Origine et concept</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Origine et concept</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Ce massage s'inspire de différentes pratiques issues de
                     plusieurs cultures (d'où son nom) : l'ayurvéda (Inde), le
@@ -190,7 +180,7 @@ export function FiveContinentsMassagePage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20 leading-none">02</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Déroulement d'une séance</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Déroulement d'une séance</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Massage du corps entier (dos, jambes, bras, ventre) avec
                     utilisation d'huiles essentielles spécifiques (souvent détox
@@ -204,7 +194,7 @@ export function FiveContinentsMassagePage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20 leading-none">03</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Bienfaits principaux</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Bienfaits principaux</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Relaxation profonde et réduction du stress, libération des
                     tensions physiques et émotionnelles, stimulation de la
@@ -262,3 +252,8 @@ export function FiveContinentsMassagePage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/five-continents-massage")({
+  component: FiveContinentsMassagePage,
+  head: () => buildRouteHead("five-continents-massage"),
+});

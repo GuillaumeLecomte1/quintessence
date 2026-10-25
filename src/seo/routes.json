@@ -1,0 +1,174 @@
+{
+  "home": {
+    "path": "/",
+    "title": "Quintessence : naturopathie et réflexologie à Roppe",
+    "description": "Votre sanctuaire de bien-être holistique à Roppe. Delphine vous accompagne en naturopathie, réflexologie plantaire, palmaire et crânio-faciale, Reiki et fleurs de Bach. Prenez soin de vous.",
+    "ogTitle": "Quintessence - Votre sanctuaire de bien-être holistique",
+    "ogDescription": "Delphine vous accompagne dans une approche holistique unique : naturopathie, réflexologie, Reiki et fleurs de Bach à Roppe.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/accueil-hero.png",
+    "schema": ["WebSite", "LocalBusiness", "FAQPage"],
+    "faq": [
+      {
+        "question": "La naturopathie remplace-t-elle le médecin ?",
+        "answer": "Non, absolument pas. La naturopathie est une pratique complémentaire. Elle ne se substitue jamais à un avis médical, un diagnostic ou un traitement en cours."
+      },
+      {
+        "question": "Comment se déroule une séance de réflexologie ?",
+        "answer": "Vous restez habillé, confortablement installé sur une table de massage. Seules les zones travaillées (pieds, mains ou visage) sont découvertes. La séance dure environ 1 heure dans une ambiance calme et tamisée."
+      },
+      {
+        "question": "Les mutuelles remboursent-elles les séances ?",
+        "answer": "De plus en plus de mutuelles prennent en charge tout ou partie des consultations en naturopathie et réflexologie. Je vous remettrai une facture détaillée à envoyer à votre organisme."
+      },
+      {
+        "question": "Y a-t-il des contre-indications pour le Reiki ?",
+        "answer": "Le Reiki est une méthode douce et universelle. Cependant, par principe de précaution, nous discutons de votre état de santé global avant la séance. Il n'y a pas de manipulation physique."
+      }
+    ]
+  },
+  "naturopathy": {
+    "path": "/naturopathy",
+    "title": "Naturopathie à Roppe : accompagnement naturel personnalisé",
+    "description": "Découvrez la naturopathie à Roppe : une approche naturelle pour optimiser votre santé par l'alimentation, l'hydratation, la respiration et les plantes.",
+    "ogTitle": "Naturopathie - Quintessence | L'Art de l'Équilibre",
+    "ogDescription": "Naturopathie à Roppe. Une approche naturelle pour retrouver votre santé et votre vitalité par les lois de la vie.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Naturopathie.png",
+    "schema": ["Service"],
+    "service": {
+      "name": "Naturopathie",
+      "description": "Accompagnement en naturopathie : bilan de vitalité, alimentation naturelle, gestion du stress, respiration et hygiène de vie, à Roppe près de Belfort.",
+      "prices": [
+        { "name": "Bilan initial", "price": "70" },
+        { "name": "Consultation de suivi", "price": "55" },
+        { "name": "Forfait 3 séances", "price": "160" }
+      ]
+    }
+  },
+  "reflexology": {
+    "path": "/reflexology",
+    "title": "Réflexologie plantaire, palmaire et crânio-faciale à Roppe",
+    "description": "Découvrez la réflexologie à Roppe : plantaire, palmaire et crânio-faciale, une approche millénaire pour harmoniser le corps et l'esprit et réduire le stress.",
+    "ogTitle": "Réflexologie - Quintessence | L'Art de l'Équilibre",
+    "ogDescription": "Réflexologie plantaire, palmaire et crânio-faciale à Roppe. Une méthode naturelle pour harmoniser votre corps et libérer vos tensions.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/R%C3%A9flexologie_plantaire.png",
+    "schema": ["Service"],
+    "service": {
+      "name": "Réflexologie",
+      "description": "Séances de réflexologie plantaire, palmaire et crânio-faciale : digitopression des zones réflexes pour libérer les tensions et soutenir l'équilibre des fonctions vitales.",
+      "prices": [
+        { "name": "Séance de réflexologie", "price": "55" },
+        { "name": "Forfait 3 séances", "price": "150" }
+      ]
+    }
+  },
+  "reiki": {
+    "path": "/reiki",
+    "title": "Reiki à Roppe : soin énergétique pour harmoniser le corps",
+    "description": "Découvrez le Reiki à Roppe : une approche énergétique pour harmoniser le corps et l'esprit, réduire le stress et favoriser l'auto-guérison.",
+    "ogTitle": "Reiki - Quintessence | L'Art de l'Équilibre",
+    "ogDescription": "Reiki à Roppe. Une méthode naturelle pour harmoniser votre corps et libérer vos tensions.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Reiki2.png",
+    "schema": ["Service"],
+    "service": {
+      "name": "Reiki",
+      "description": "Séance de Reiki : soin énergétique par imposition des mains, sans manipulation physique, pour relaxation profonde et harmonisation des chakras.",
+      "prices": [
+        { "name": "Séance de Reiki", "price": "60" },
+        { "name": "Forfait 3 séances", "price": "160" }
+      ]
+    }
+  },
+  "bach-flowers": {
+    "path": "/bach-flowers",
+    "title": "Fleurs de Bach à Roppe : retrouver l'harmonie émotionnelle",
+    "description": "Découvrez les fleurs de Bach à Roppe : une approche douce pour harmoniser vos émotions et retrouver l'équilibre intérieur naturellement.",
+    "ogTitle": "Fleurs de Bach - Quintessence | L'Art de l'Équilibre",
+    "ogDescription": "Fleurs de Bach à Roppe. Une méthode douce pour harmoniser vos émotions et retrouver votre équilibre intérieur.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Fleurs_de_bach.png",
+    "schema": ["Service"],
+    "service": {
+      "name": "Fleurs de Bach",
+      "description": "Consultation de fleurs de Bach : échange approfondi sur votre état émotionnel et sélection d'un élixir floral personnalisé.",
+      "prices": [
+        { "name": "Consultation", "price": "55" },
+        { "name": "Forfait 3 séances", "price": "150" }
+      ]
+    }
+  },
+  "five-continents-massage": {
+    "path": "/five-continents-massage",
+    "title": "Massage des 5 continents à Roppe : détente sensorielle",
+    "description": "Découvrez le Massage des 5 Continents à Roppe : un voyage sensoriel combinant des techniques ancestrales pour une harmonisation corps-esprit.",
+    "ogTitle": "Massage des 5 Continents - Quintessence | L'Art de l'Équilibre",
+    "ogDescription": "Massage des 5 Continents à Roppe. Une expérience unique combinant les meilleures techniques de massage du monde entier.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/massage_des_5_cts.png",
+    "schema": ["Service"],
+    "service": {
+      "name": "Massage des 5 Continents",
+      "description": "Massage holistique des 5 continents : enchaînement de gestes lents et enveloppants et de gestes dynamiques et stimulateurs, issus des traditions du monde entier.",
+      "prices": [
+        { "name": "Séance de massage", "price": "80" },
+        { "name": "Forfait 3 séances", "price": "210" }
+      ]
+    }
+  },
+  "about-story": {
+    "path": "/about-story",
+    "title": "Le parcours de Delphine, naturopathe formée à Plantasanté",
+    "description": "Découvrez le parcours de Delphine, praticienne en naturopathie à Roppe : de la biologie cellulaire à la reconversion, jusqu'à la formation Plantasanté.",
+    "ogTitle": "Mon Histoire - Quintessence | Le Parcours de Delphine",
+    "ogDescription": "De la biologie cellulaire à la naturopathie : le parcours atypique de Delphine, praticienne à Roppe.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Portrait.jpg",
+    "schema": ["Person"]
+  },
+  "about-cabinet": {
+    "path": "/about-cabinet",
+    "title": "Le cabinet de Quintessence à Roppe : un espace apaisant",
+    "description": "Découvrez le cabinet de Quintessence à Roppe : un espace calme et apaisant, pensé pour votre détente, votre intimité et votre bien-être.",
+    "ogTitle": "Mon Cabinet - Quintessence | L'Espace de Soin à Roppe",
+    "ogDescription": "Le cabinet de Quintessence à Roppe : un sanctuaire de calme et de sérénité, de plain-pied, avec parking gratuit.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Bureau1.jpg",
+    "schema": []
+  },
+  "contact": {
+    "path": "/contact",
+    "title": "Contact et rendez-vous : Quintessence à Roppe, près de Belfort",
+    "description": "Contactez Delphine pour réserver une séance de naturopathie, réflexologie ou Reiki à Roppe, près de Belfort. Accompagnement holistique personnalisé.",
+    "ogTitle": "Contact - Quintessence | Réservez votre séance",
+    "ogDescription": "Réservez votre séance de naturopathie, réflexologie ou Reiki avec Delphine à Roppe. Accompagnement personnalisé pour votre bien-être.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/contactforet.jpg",
+    "schema": ["LocalBusiness", "FAQPage"],
+    "faq": [
+      {
+        "question": "Que dois-je apporter à ma première séance ?",
+        "answer": "Apportez simplement des vêtements confortables. Si vous avez des résultats médicaux récents ou une liste de médicaments, ils peuvent être utiles pour notre premier entretien. Nous fournissons tout le nécessaire, y compris de l'eau et des tisanes."
+      },
+      {
+        "question": "Les séances sont-elles remboursées ?",
+        "answer": "La naturopathie n'est pas prise en charge par la sécurité sociale, mais de plus en plus de mutuelles remboursent tout ou partie des consultations. Je vous remettrai une facture détaillée à envoyer à votre organisme."
+      },
+      {
+        "question": "Accessibilité & Parking",
+        "answer": "Notre sanctuaire est entièrement accessible de plain-pied. Un parking gratuit est disponible juste devant le cabinet. L'environnement est conçu pour être calme et paisible."
+      }
+    ]
+  },
+  "privacy": {
+    "path": "/privacy",
+    "title": "Politique de confidentialité — Quintessence",
+    "description": "Politique de confidentialité de Quintessence. Découvrez comment nous protégeons vos données personnelles conformément au RGPD.",
+    "ogTitle": "Politique de Confidentialité | Quintessence",
+    "ogDescription": "Politique de confidentialité de Quintessence : collecte, utilisation et protection de vos données personnelles.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Bgfloral.png",
+    "schema": []
+  },
+  "legal": {
+    "path": "/legal",
+    "title": "Mentions légales — Quintessence",
+    "description": "Mentions légales de Quintessence : éditeur du site, directeur de publication, hébergeur et informations conformément à la loi LCEN.",
+    "ogTitle": "Mentions Légales | Quintessence",
+    "ogDescription": "Mentions légales de Quintessence : éditeur, directeur de publication et hébergeur du site.",
+    "ogImage": "https://quintessence-naturopathie.fr/image/Bgfloral.png",
+    "schema": []
+  }
+}

@@ -6,6 +6,63 @@ Outil de référence utilisé par le site : **Semrush** (module Site Audit, widg
 
 ---
 
+---
+
+## Bilan de la mise en œuvre (branche `feat/seo-rendu-statique`)
+
+Les correctifs ci-dessous ont été **appliqués dans le dépôt**, sur une branche dédiée (`feat/seo-rendu-statique`, jamais sur `main`). Ils n'ont pas encore été mis en production : le déploiement reste à faire.
+
+### Ce qui a été fait
+
+| Chantier | État | Détail |
+|----------|-------|--------|
+| B1 — Domaine de référence | Fait | Les 11 `canonical` pointent vers `https://quintessence-naturopathie.fr/<route>`. L'apex est retenu comme version officielle : `nginx.conf` redirige le `www` en 301 vers l'apex |
+| B2 — Rendu 100 % client | Fait | Migration **TanStack Start 1.169.4** (routage par fichiers + SSR + pré-rendu). Le build produit 11 fichiers HTML statiques contenant le contenu, les titres, les descriptions, les `canonical` et le JSON-LD |
+| B3 — Sitemap inexistant | Fait | `sitemap.xml` est généré par le plugin Start à partir des pages réellement pré-rendues (11 URL, domaine `quintessence-naturopathie.fr`). `public/robots.txt` pointe dessus |
+| Hiérarchie des titres | Fait | Un seul H1 par page, plus aucun saut de niveau H2→H4 ou H3→H5 |
+| FAQ | Fait | Les FAQ de l'accueil et de la page contact sont en `<details>/<summary>` (donc dans le HTML) et alimentées depuis `src/seo/routes.json`, source unique |
+| `alt` en anglais | Fait | Les 5 attributs `alt` restants sont en français |
+| Données structurées | Fait | JSON-LD `LocalBusiness`, `WebSite`, `Service`, `Person` et `FAQPage`, injecté par le head natif Start, valide et parseable sur les 11 pages |
+| Open Graph / Twitter Card | Fait | `og:title`, `og:description`, `og:url`, `og:image`, `og:type`, `og:locale`, `og:site_name`, `twitter:card/title/description/image` par page |
+| Images distantes | Fait | Les 3 images hébergées à l'extérieur (Googleusercontent, Sekoya, Koreva) ont été rapatriées dans `public/image/` et référencées en local. Le `og:image` de l'accueil pointe désormais sur une image locale |
+| Mentions légales | Fait | Hébergeur corrigé (OVH, et non Vercel), section cookies ajoutée, sections renumérotées. Aucune information non vérifiée n'a été inventée |
+| Maillage interne | Fait | Les liens internes du pied de page et du menu utilisent le routeur (`<Link>`), donc pas de rechargement de page. L'ancre `/#chemin-equilibre` est conservée |
+| Fichiers pour agents IA | Fait | `public/llms.txt` (Markdown, H1 + liens), `public/ai-catalog.json` (JSON valide), `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json`, avec `<link rel="ard">` et `<link rel="alternate">` dans le head |
+
+### Architecture retenue
+
+L'infrastructure SEO maison (composant `<Seo>`, `react-helmet-async`, script de pré-rendu `scripts/prerender.mjs`) a été **supprimée** au profit du mécanisme natif de TanStack Start :
+
+- `src/routes/__root.tsx` rend le document HTML complet (`<html>`, `<head>`, `<HeadContent />`, `<Scripts />`) et porte les balises globales (charset, viewport, favicon, polices, Open Graph générique).
+- Chaque page est une route fichier (`createFileRoute`) qui déclare ses métadonnées via `head: () => buildRouteHead("<clé>")`.
+- `src/seo/head.ts` construit ces descripteurs à partir de `src/seo/routes.json`, qui reste **la source unique** des titres, descriptions, FAQ, services et prix.
+- `src/seo/jsonld.js` construit les schémas, `src/seo/site.js` porte les constantes du site.
+- La carte Leaflet est isolée dans `src/components/contact-map.tsx`, importée dynamiquement et rendue dans un `<ClientOnly>` : Leaflet lit `window` à l'import, il ne doit jamais être chargé par le serveur. Le contenu textuel de la page contact (adresse, téléphone, formulaire, FAQ) reste entièrement dans le HTML pré-rendu.
+
+### Vérifications passées
+
+| Contrôle | Résultat |
+|----------|----------|
+| `npm run build` | Succès : 11 HTML pré-rendus dans `dist/client/`, `sitemap.xml` (11 URL) et `pages.json` |
+| HTML brut de chaque route | 1 seul `<h1>`, `<title>`, `<meta name="description">`, `<link rel="canonical">` et 1 à 3 JSON-LD par page |
+| JSON-LD | Tous les blocs `application/ld+json` sont parsables |
+| Contenu | 234 à 784 mots visibles par page (hors balises) |
+| `npm run lint` | Succès |
+| Hydratation (navigateur) | Aucune erreur console sur l'accueil, `/naturopathy`, `/contact` et `/legal` ; la carte Leaflet s'affiche bien sur `/contact` ; 4 `<details>` sur l'accueil et 3 sur `/contact` |
+| Aucune régression visuelle | Captures d'écran de l'accueil, de `/naturopathy` et de `/contact` identiques à l'existant |
+
+### Ce qui reste à faire
+
+| Action | Priorité |
+|--------|----------|
+| Fusionner `feat/seo-rendu-statique` puis déployer : le `Dockerfile` copie désormais `dist/client` (et non `dist`) | P0 |
+| Programmer un vrai `404` nginx pour les routes inconnues (le fallback `/index.html` reste en place) | P3 |
+| Activer `llms.txt` / `ai-catalog.json` côté CDN ou CDN-like si le site est derrière un cache | P3 |
+| Ajouter TypeScript et `typescript-eslint` au projet (le dépôt n'en a pas aujourd'hui) : le lint ne couvre encore que les fichiers `.js` | P3 |
+| Publier les 7 articles de `docs/markdown/` (contenu longue traîne, §10) | P2 |
+
+---
+
 ## 0. État des domaines et de la mise en ligne
 
 Ce que le site répond réellement le 25/10/2026, vérifié en DNS et en HTTP. C'est le point de départ obligatoire : tout le reste du document suppose qu'une URL publique et unique sert le site.
@@ -202,32 +259,28 @@ Or, dans le code :
 
 ---
 
-## 5. Migration TanStack Start en SSG
+## 5. Migration TanStack Start en SSG — réalisée
 
 C'est le chantier qui débloque tout le reste : sans HTML généré au build, aucun correctif de balise ne sera visible par les crawlers.
 
-### Objectif
+**État : fait** (branche `feat/seo-rendu-statique`). `curl https://quintessence-naturopathie.fr/naturopathy` renvoie désormais le **contenu complet** de la page dans le HTML : le H1, les H2, les textes, les images avec leur `alt`, les `meta` de la page et le JSON-LD. Le JavaScript reste présent pour l'interactivité (menu, lightbox, carte), mais il ne porte plus le contenu.
 
-À la fin de la migration, `curl https://www.quintessence-naturopathie.fr/naturopathy` doit renvoyer le **contenu complet** de la page dans le HTML : le H1, les H2, les textes, les images avec leur `alt`, les `meta` de la page, et le JSON-LD. Le JavaScript reste présent pour l'interactivité (menu, lightbox, carte), mais il ne porte plus le contenu.
+### Ce qui a été mis en place
 
-### Étapes
+1. **Reprise de l'arborescence.** `src/router.tsx` (routeur en mode client) devient le point d'entrée TanStack Start : il exporte `getRouter()` et s'appuie sur `src/routeTree.gen.ts`, l'arbre de routes généré à partir des fichiers de `src/routes/`. Les 11 composants de page sont conservés tels quels, à deux exceptions près : ils sont devenus des routes fichier (`createFileRoute`) et le `<Seo>` a été remplacé par l'option `head` native.
+2. **Remplacement de `react-helmet-async`.** Chaque route déclare `head: () => buildRouteHead("<clé>")`. `react-helmet-async` (et `@tanstack/react-query`, devenu inutile) sont retirés de `package.json`. Le head natif Start est le seul émetteur de balises : plus de double injection possible.
+3. **Génération statique.** `npm run build` (= `vite build`) produit un fichier HTML par route dans `dist/client/` (`/index.html`, `/naturopathy/index.html`, etc.). Le serveur produit `dist/server`, inutile en production statique.
+4. **Configuration nginx.** `nginx.conf` conserve `try_files $uri $uri/index.html /index.html;` et la redirection 301 `www` → apex. Le `Dockerfile` copie `dist/client` (et non `dist`) vers `/usr/share/nginx/html`.
+5. **Point technique : le `base` absolu.** `vite.config.js` déclare `base: '/'` : les assets sont donc résolus vers `/assets/...` quelle que soit la route, y compris pour `/about-story/`. `base: './'` aurait produit des 404 sur les assets en statique multi-route.
+6. **Sitemap.** Généré par le plugin Start à partir des pages réellement pré-rendues (`sitemap.host = https://quintessence-naturopathie.fr`), donc jamais désynchronisé. Les ancres internes découvertes par le crawler (`/#chemin-equilibre`) sont exclues du sitemap.
 
-1. **Reprise de l'arborescence.** `src/router.tsx` (TanStack Router en mode client) devient une arborescence TanStack Start avec un routeur serveur et une génération statique par route. Les 11 composants de `src/routes/*.tsx` sont conservés tels quels : ils sont déjà fonctionnels et sans état global.
-2. **Remplacement de `react-helmet-async`.** Chaque route gagne un export de métadonnées (titre, description, canonical, Open Graph, JSON-LD) consommé par le serveur au build. `react-helmet-async` devient inutile et son paquetage peut être retiré de `package.json` — c'est un point de vigilance, car c'est lui qui porte aujourd'hui toutes les métadonnées.
-3. **Génération statique.** Le build produit un fichier HTML par route : `/index.html`, `/naturopathy/index.html`, etc. à la racine du dossier servi.
-4. **Configuration nginx.** Le serveur de production est nginx (hébergement OVH) et sert le dossier `dist/` avec le fallback SPA. Servir `/naturopathy` par le fichier `/naturopathy/index.html` (ou par `/naturopathy.html`) au lieu du fallback. Le fallback `try_files $uri $uri/ /index.html;` reste acceptable uniquement pour les routes inconnues, qui doivent renvoyer un vrai 404 (voir P3.4). C'est aussi le fichier où ajouter la redirection 301 apex ↔ www (P0.0).
-5. **Point technique à surveiller : le `base` relatif.** `vite.config.js` L5 déclare `base: './'`, ce qui produit des chemins d'assets relatifs. En statique multi-route, une URL comme `/about-story/` résoudra les assets vers `/about-story/assets/...` et provoquera des 404. Passer `base` en valeur absolue (`/`) au moment du passage en SSG, ou vérifier explicitement le comportement de l'hébergeur sur les URL à slash final.
-6. **Sitemap.** Le sitemap est produit par la même étape de build, à partir de la liste des routes : aucune chance de désynchronisation avec les pages réelles.
+### Points techniques à surveiller
 
-### Risques et parades
-
-| Risque | Parade |
-|--------|--------|
-| Régression visuelle ou fonctionnelle pendant la migration | Migrer route par route, en commençant par `/contact` et `/about-cabinet` (simples), puis les pages de soin |
-| Perte des métadonnées actuelles | Inventorier les 11 blocs `<Helmet>` avant de commencer, page par page (titre, description, keywords, og, canonical) |
-| Réhydratation (le HTML statique est reconstruit côté client et peut modifier le DOM) | Vérifier sur chaque page que le DOM rendu correspond au HTML statique ; surveiller les erreurs de console |
-| Les images `loading="lazy"` ou les composants `motion` peuvent décaler la mise en page | Vérifier le CLS (décalage de mise en page) sur les pages longues après bascule |
-| La carte Leaflet (page contact) ne peut pas être rendue statiquement | Laisser la carte en JavaScript, mais sortir l'adresse, le téléphone et l'horaire d'ouverture dans du **vrai texte HTML** autour, pour qu'ils soient lisibles sans JavaScript |
+| Point | Traitement retenu |
+|-------|--------------------|
+| Leaflet lit `window` à l'import et fait échouer le SSR | La carte est déplacée dans `src/components/contact-map.tsx`, importée dynamiquement (`React.lazy`) et rendue dans un `<ClientOnly>`. Elle n'est jamais chargée par le serveur ; le reste de la page contact reste dans le HTML pré-rendu |
+| Tailwind / PostCSS en environnement serveur | La configuration PostCSS est déclarée en ligne dans `vite.config.js` (et non dans `postcss.config.js`), et Tailwind est résolu par un alias explicite : le résolveur CSS de Vite n'applique la condition `style` qu'à l'environnement client |
+| Réhydratation | Vérifiée au navigateur sur l'accueil, `/naturopathy`, `/contact` et `/legal` : aucune erreur console, DOM conforme au HTML pré-rendu |
 
 ### Critère de recette
 
@@ -422,14 +475,26 @@ Sujets manquants à fort potentiel, à créer dans la continuité :
 
 ---
 
-## Annexe — Fichiers à modifier, par chantier
+## Annexe — Fichiers touchés, par chantier
 
 | Chantier | Fichiers |
 |----------|----------|
-| Domaine de référence | `index.html`, `src/routes/index.tsx`, `contact.tsx`, `naturopathy.tsx`, `reflexology.tsx`, `reiki.tsx`, `bach-flowers.tsx`, `five-continents-massage.tsx`, `about-story.tsx`, `about-cabinet.tsx`, `privacy.tsx`, `legal.tsx`, `public/robots.txt`, configuration d'hébergement |
-| Rendu statique | `src/router.tsx`, `src/main.tsx`, `src/routes/*.tsx`, `vite.config.js`, `package.json`, `nginx.conf`, `Dockerfile` |
-| Hiérarchie des titres | `src/routes/index.tsx`, `reiki.tsx`, `bach-flowers.tsx`, `reflexology.tsx`, `naturopathy.tsx`, `five-continents-massage.tsx`, `contact.tsx`, `src/router.tsx` |
-| Métadonnées et Open Graph | `index.html` + les 11 routes |
-| Données structurées | Nouveau composant de schéma + les 11 routes |
-| Images | `public/image/` (19 fichiers existants), `src/routes/index.tsx`, `reflexology.tsx`, `about-cabinet.tsx` |
+| Domaine de référence | `src/seo/routes.json` (canonical générés), `src/seo/head.ts`, `nginx.conf` (redirection `www` → apex), `public/robots.txt` |
+| Rendu statique | `src/routes/__root.tsx` (nouveau), `src/routes/*.tsx` (11 routes fichier), `src/router.tsx`, `src/routeTree.gen.ts` (généré), `src/components/layout.tsx` (nouveau), `vite.config.js`, `package.json`, `Dockerfile`, `nginx.conf` |
+| Hiérarchie des titres | `src/routes/index.tsx`, `reiki.tsx`, `bach-flowers.tsx`, `reflexology.tsx`, `naturopathy.tsx`, `five-continents-massage.tsx`, `contact.tsx`, `about-story.tsx`, `about-cabinet.tsx`, `privacy.tsx`, `legal.tsx`, `src/components/layout.tsx` |
+| Métadonnées et Open Graph | `src/seo/routes.json`, `src/seo/head.ts`, `src/routes/__root.tsx` |
+| Données structurées | `src/seo/jsonld.js`, `src/seo/head.ts` |
+| Images | `public/image/` (3 images rapatriées), `src/routes/index.tsx`, `src/routes/reflexology.tsx`, `src/seo/routes.json` (`og:image`) |
+| Fichiers pour agents IA | `public/llms.txt`, `public/ai-catalog.json`, `public/.well-known/ai-catalog.json`, `public/.well-known/ard.json`, `src/routes/__root.tsx` |
 | Contenu longue traîne | `docs/markdown/` (7 articles), nouvelles routes, nouvelle page de blog |
+
+### Fichiers supprimés
+
+| Fichier | Raison |
+|---------|--------|
+| `index.html` | Le point d'entrée HTML est désormais rendu par `src/routes/__root.tsx` ; le plugin Start configure Vite en `appType: 'custom'` |
+| `src/main.tsx` | Le client utilise l'entrée par défaut de TanStack Start (`hydrateRoot(document, <StartClient />)`) |
+| `src/seo/Seo.tsx` | Remplacé par le head natif Start (`src/seo/head.ts`) |
+| `src/seo/head.js` | Idem : fusionné dans `src/seo/head.ts` |
+| `scripts/prerender.mjs`, `scripts/serve.mjs` | Le pré-rendu et le serveur de preview sont désormais fournis par le plugin Start |
+| `postcss.config.js` | Configuration PostCSS déclarée en ligne dans `vite.config.js` pour couvrir l'environnement serveur |

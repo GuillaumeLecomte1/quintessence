@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Helmet } from "react-helmet-async";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { TarifsSection, type TarifService } from "../components/ui/tarifs-section";
 import { LightboxImage } from "../components/ui/lightbox-image";
+import { buildRouteHead } from "../seo/head";
 
 const reikiServices: TarifService[] = [
   {
@@ -35,16 +35,6 @@ const reikiServices: TarifService[] = [
 export function ReikiPage() {
   return (
     <>
-      <Helmet>
-        <title>Reiki | Quintessence</title>
-        <meta name="description" content="Découvrez le Reiki à Roppe : une approche énergétique pour harmoniser le corps et l'esprit, réduire le stress et favoriser l'auto-guérison naturelle." />
-        <meta name="keywords" content="reiki, Reiki Roppe, soin énergétique, harmonisation, Belfort, bien-être" />
-        <link rel="canonical" href="https://quintessence.fr/reiki" />
-        <meta property="og:title" content="Reiki - Quintessence | L'Art de l'Équilibre" />
-        <meta property="og:description" content="Reiki à Roppe. Une méthode naturelle pour harmoniser votre corps et libérer vos tensions." />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[819px] flex items-center pt-32 md:pt-40 pb-32 md:pb-40 overflow-hidden px-4 md:px-8">
@@ -68,7 +58,7 @@ export function ReikiPage() {
             <div className="aspect-[4/5] rounded-[2rem] md:rounded-[1.5rem_1.5rem_0_10rem] overflow-hidden shadow-2xl bg-surface-container-high">
               <LightboxImage
                 src="/image/photo_reiki.png"
-                alt="Reiki - Energy healing"
+                alt="Séance de Reiki, les mains en imposition"
                 className="w-full h-full object-cover aspect-[4/5] rounded-[2rem] md:rounded-[1.5rem_1.5rem_0_10rem]"
               />
             </div>
@@ -162,7 +152,7 @@ export function ReikiPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">01</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Relaxation Profonde</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Relaxation Profonde</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Le Reiki induit un état de relaxation profond, permettant au corps de se libérer des tensions accumulées et de retrouver son équilibre naturel.
                   </p>
@@ -171,7 +161,7 @@ export function ReikiPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">02</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Harmonisation des Chakras</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Harmonisation des Chakras</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Les centres énergétiques sont rééquilibrés, favorisant une circulation optimale de l'énergie vitale dans tout le corps.
                   </p>
@@ -180,7 +170,7 @@ export function ReikiPage() {
               <div className="flex items-start gap-4 md:gap-[32px]">
                 <span className="text-3xl md:text-[48px] font-serif text-primary/20">03</span>
                 <div>
-                  <h4 className="font-headline-md text-primary mb-2">Soutien aux Processus de Guérison</h4>
+                  <h3 className="font-headline-md text-primary mb-2">Soutien aux Processus de Guérison</h3>
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     Le Reiki accompagne et renforce tous les processus de guérison, en complément de tout traitement médical ou thérapeutique.
                   </p>
@@ -200,22 +190,22 @@ export function ReikiPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-[32px]">
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">1.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Accueil</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Accueil</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Un moment d'échange pour comprendre vos besoins et créer un espace de confiance.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">2.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Installation</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Installation</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Confortablement installé sur une table de massage, habillé, dans une atmosphère calme.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">3.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Soin</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">Le Soin</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Imposition des mains légère sur différentes parties du corps, sans massage ni pression.</p>
             </div>
             <div className="p-6 md:p-8 border border-white/10 rounded-2xl md:rounded-3xl bg-white/5 backdrop-blur-sm">
               <div className="text-2xl md:text-3xl font-serif italic mb-3 md:mb-4">4.</div>
-              <h5 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Intégration</h5>
+              <h3 className="font-headline-md text-on-primary mb-2 md:mb-3">L'Intégration</h3>
               <p className="font-body-md text-on-primary-container text-sm md:text-base">Un temps de repos pour intégrer les bénéfices du soin et partager vos ressentis.</p>
             </div>
           </div>
@@ -233,3 +223,8 @@ export function ReikiPage() {
     </>
   );
 }
+
+export const Route = createFileRoute("/reiki")({
+  component: ReikiPage,
+  head: () => buildRouteHead("reiki"),
+});
