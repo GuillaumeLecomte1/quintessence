@@ -67,8 +67,8 @@ export function ReflexologyPage() {
           <div className="md:col-span-5 relative">
             <div className="aspect-[4/5] rounded-[2rem] md:rounded-[1.5rem_1.5rem_0_10rem] overflow-hidden shadow-2xl bg-surface-container-high">
               <LightboxImage
-                src="https://www.koreva-formation.com/img/min/images/fiches_metier/bien_etre/reflexologie_400x350.jpg"
-                alt="Pierres de basalte zen sur surface blanche"
+                src="/image/Réflexologie cranio faciale.png"
+                alt="Séance de réflexologie crânio-faciale"
                 className="w-full h-full object-cover aspect-[4/5] rounded-[2rem] md:rounded-[1.5rem_1.5rem_0_10rem]"
               />
             </div>

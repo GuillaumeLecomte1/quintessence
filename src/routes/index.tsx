@@ -230,7 +230,7 @@ function NaturopathySection() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-on-primary-container" />{" "}
-                Cycles féminins
+                Troubles liés à l'histamine
               </li>
             </ul>
           </div>
