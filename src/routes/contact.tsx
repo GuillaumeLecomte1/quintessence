@@ -65,7 +65,7 @@ export function ContactPage() {
       </section>
 
       {/* Contact Form & Info */}
-      <div className="bg-surface-container rounded-2xl md:rounded-xl p-8 md:p-12 my-8 md:my-12 shadow-[0_20px_40px_rgba(0,70,74,0.06)] relative overflow-hidden max-w-7xl mx-auto px-6 md:px-12">
+      <div id="formulaire" className="scroll-mt-28 bg-surface-container rounded-2xl md:rounded-xl p-8 md:p-12 my-8 md:my-12 shadow-[0_20px_40px_rgba(0,70,74,0.06)] relative overflow-hidden max-w-7xl mx-auto px-6 md:px-12">
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-fixed-dim/20 rounded-full blur-3xl" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 relative z-10">
           {/* Left: Contact Form */}
