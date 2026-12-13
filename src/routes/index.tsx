@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { LightboxImage } from "../components/ui/lightbox-image";
 
@@ -547,9 +548,23 @@ function ConsultationSection() {
                 particulière.
               </p>
               <div className="pt-6 md:pt-8 lg:pt-[32px]">
-                <button className="w-full bg-white text-primary py-4 md:py-5 rounded-full font-label-caps text-label-caps hover:bg-secondary-fixed transition-colors">
-                  Réserver maintenant
-                </button>
+                <a
+                  href="https://app.qanopee.com/practitioners/naturopathie/roppe/baumont-delphine"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center bg-white text-primary py-4 md:py-5 rounded-full font-label-caps text-label-caps hover:bg-secondary-fixed transition-colors"
+                >
+                  Réservation via Qanopee
+                </a>
+                <p className="mt-4 text-center">
+                  <Link
+                    to="/contact"
+                    hash="formulaire"
+                    className="font-body-md text-body-md text-white underline underline-offset-4 hover:opacity-80 transition-opacity"
+                  >
+                    Me contacter
+                  </Link>
+                </p>
               </div>
               <div className="mt-8 md:mt-12 lg:mt-[48px] grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] gap-4 md:gap-6 lg:gap-[32px] pt-6 md:pt-8 lg:pt-[32px] border-t border-white/10">
                 <div>
